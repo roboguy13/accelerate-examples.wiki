@@ -1,8 +1,8 @@
 # Recursion Problems
 
-1. Recursive functions that have more than one argument. This should be able to be solved with uncurrying, but we need to figure out how to decide when to do this and the precise nature of this transformation.
+1. **Recursive functions that have more than one argument.** This should be able to be solved with uncurrying, but we need to figure out how to decide when to do this and the precise nature of this transformation.
 
-2. Recursive functions whose result type differs from its argument type. Consider this example that calculates Collatz sequence lengths:
+2. **Recursive functions whose result type differs from its argument type.** Consider this example that calculates Collatz sequence lengths:
 
     ```
     collatzGo :: (Int, Int) -> Int
@@ -45,6 +45,6 @@
     collatzGo'' = collatzInterp . fix collatzStep
     ```
 
-3. Mutually recursive functions. The first step will probably be detecting where recursive functions occur (the information in the SPJ paper "Secrets of the GHC Inliner" could be useful here). After that, we need to decide what to do about them. We could inline one of the functions into the other. That could be tricky if the function being inlined is itself directly recursive as well as mutually recursive. If that is the case, we might be able to perform the "standard" recursive transformation to it before inlining.
+3. **Mutually recursive functions.** The first step will probably be detecting where recursive functions occur (the information in the SPJ paper "Secrets of the GHC Inliner" could be useful here). After that, we need to decide what to do about them. We could inline one of the functions into the other. That could be tricky if the function being inlined is itself directly recursive as well as mutually recursive. If that is the case, we might be able to perform the "standard" recursive transformation to it before inlining.
 
 <a name="a"><sup>[a]</sup></a> Here it is slightly less obvious since there is only one base case. Later, we should add an example here that has multiple base cases.
