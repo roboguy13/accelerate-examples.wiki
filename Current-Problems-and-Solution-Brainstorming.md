@@ -66,7 +66,7 @@
 
 # Lambda Problems
 
-Should we allow lambdas? If so, how should we represent them? I believe CUDA allows function pointers (as well as `struct`s), so maybe that could be part of the solution.
+Should we allow lambdas? Many things can be represented as lambdas (such as ADTs, see below), so it could be useful to allow them. If so, how should we represent them? I believe CUDA allows function pointers (as well as `struct`s), so maybe that could be part of the solution.
 
 # ADT Problems
 
