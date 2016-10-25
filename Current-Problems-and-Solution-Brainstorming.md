@@ -1,0 +1,37 @@
+# Recursion Problems
+
+1. Recursive functions that have more than one argument. This should be able to be solved with currying, but we need to figure out how to decide when to do this and the precise nature of this transformation.
+
+2. Recursive functions whose result type differs from its argument type. Consider this example that calculates Collatz sequence lengths:
+
+    ```
+    collatzGo :: (Int, Int) -> Int
+    collatzGo (iters, n)
+      | n == 1    = iters
+      | even n    = collatzGo (iters+1, n `quot` 2)
+      | otherwise = collatzGo (iters+1, (3*n) + 1)
+    ```
+
+    Functions like this can be factored into two new functions: one that performs the recursive computation and one that interprets the final result of the recursive computation. With the Collatz example, this could look something like this:
+
+    ```
+    collatzRec :: (Int, Int) -> (Int, Int)
+    collatzRec (iters, n)
+      | n == 1    = (iters, n)
+      | even n    = collatzRec (iters+1, n `quot` 2)
+      | otherwise = collatzRec (iters+1, (3*n) + 1)
+
+    collatzInterp :: (Int, Int) -> Int
+    collatzInterp (iters, n)
+      | n == 1 = iters
+      | ... this is never reached ...
+
+    collatzGo' :: (Int, Int) -> Int
+    collatzGo' = collatzInterp . collatzRec
+    ```
+
+    Note that the interpretation function corresponds exactly to the base cases of the original<sup>[\[a\]](#a)</sup>. Also, the recursive computation function corresponds exactly to the recursive cases of the original. This is a general pattern.
+
+3. Mutually recursive functions. The first step will probably be detecting where recursive functions occur (the information in the SPJ paper "Secrets of the GHC Inliner" could be useful here). After that, we need to decide what to do about them. We could inline one of the functions into the other. That could be tricky if the function being inlined is itself directly recursive as well as mutually recursive. If that is the case, we might be able to perform the "standard" recursive transformation to it before inlining.
+
+<a name="a"><sup>[a]</sup></a> Here it is slightly less obvious since there is only one base case. Later, we should add an example here that has multiple base cases.
