@@ -30,7 +30,20 @@
     collatzGo' = collatzInterp . collatzRec
     ```
 
-    Note that the interpretation function corresponds exactly to the base cases of the original<sup>[\[a\]](#a)</sup>. Also, the recursive computation function corresponds exactly to the recursive cases of the original. This is a general pattern.
+    Note that the interpretation function corresponds exactly to the base cases of the original<sup>[\[a\]](#a)</sup>. Also, the recursive computation function corresponds exactly to the recursive cases of the original. This should be a general pattern.
+
+    This will make it easier to convert to a non-recursive definition (which enables the later steps of the recursion->loop transformation):
+
+    ```
+    collatzStep :: ((Int, Int) -> (Int, Int)) -> (Int, Int) -> (Int, Int)
+    collatzStep recF (iters, n)
+      | n == 1    = (iters, n)
+      | even n    = recF (iters+1, n `quot` 2)
+      | otherwise = recF (iters+1, (3*n) + 1)
+
+    collatzGo'' :: (Int, Int) -> Int
+    collatzGo'' = collatzInterp . fix collatzStep
+    ```
 
 3. Mutually recursive functions. The first step will probably be detecting where recursive functions occur (the information in the SPJ paper "Secrets of the GHC Inliner" could be useful here). After that, we need to decide what to do about them. We could inline one of the functions into the other. That could be tricky if the function being inlined is itself directly recursive as well as mutually recursive. If that is the case, we might be able to perform the "standard" recursive transformation to it before inlining.
 
