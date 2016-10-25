@@ -41,7 +41,7 @@ TODO: Maybe each of these problems should have its own wiki page?
     ```
     collatzStep :: ((Int, Int) -> (Int, Int)) -> (Int, Int) -> (Int, Int)
     collatzStep recF (iters, n)
-      | n == 1    = (iters, n)  -- If we translate this all the way to 'while', we can get rid of this branch
+      | n == 1    = (iters, n)  -- If we translate this all the way to 'while', we can get rid of this case
       | even n    = recF (iters+1, n `quot` 2)
       | otherwise = recF (iters+1, (3*n) + 1)
 
