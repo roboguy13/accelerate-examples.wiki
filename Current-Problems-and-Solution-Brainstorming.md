@@ -28,7 +28,7 @@ TODO: Maybe each of these problems should have its own wiki page?
       | n == 1 = iters
       | ... this is never reached (Not even if the Collatz conjecture is false
             and the initial given n is a counterexample of it.
-            'collatzRec' will loop infinitely if that is the case) ...
+            If this is the case, 'collatzRec' will loop infinitely) ...
 
     collatzGo' :: (Int, Int) -> Int
     collatzGo' = collatzInterp . collatzRec
