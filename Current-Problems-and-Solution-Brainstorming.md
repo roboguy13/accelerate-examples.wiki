@@ -24,7 +24,9 @@
     collatzInterp :: (Int, Int) -> Int
     collatzInterp (iters, n)
       | n == 1 = iters
-      | ... this is never reached (Not even if the Collatz conjecture is false. 'collatzRec' will loop infinitely if that is the case) ...
+      | ... this is never reached (Not even if the Collatz conjecture is false
+            and the given n is a counterexample of it.
+            'collatzRec' will loop infinitely if that is the case) ...
 
     collatzGo' :: (Int, Int) -> Int
     collatzGo' = collatzInterp . collatzRec
