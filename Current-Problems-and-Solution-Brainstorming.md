@@ -49,7 +49,7 @@ TODO: Maybe each of these problems should have its own wiki page?
     collatzGo'' = collatzInterp . fix collatzStep
     ```
 
-    This should obey the property `collatzGo = collatzGo''`.
+    This should obey the property `collatzGo'' = collatzGo` and, equivalently, `collatzInterp . fix collatzStep = collatzGo`.
 
     The final result of the Accelerate recursion transformation using this method would probably look something like
 
