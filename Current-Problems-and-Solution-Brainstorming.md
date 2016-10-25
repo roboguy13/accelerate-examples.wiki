@@ -1,6 +1,6 @@
 # Recursion Problems
 
-1. Recursive functions that have more than one argument. This should be able to be solved with currying, but we need to figure out how to decide when to do this and the precise nature of this transformation.
+1. Recursive functions that have more than one argument. This should be able to be solved with uncurrying, but we need to figure out how to decide when to do this and the precise nature of this transformation.
 
 2. Recursive functions whose result type differs from its argument type. Consider this example that calculates Collatz sequence lengths:
 
