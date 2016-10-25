@@ -52,9 +52,9 @@
     ```
     collatzGoExp :: Exp (Int, Int) -> Exp Int
     collatzGoExp initial =
-      collatzInterpExp (collatzStepExp (while (\n -> not (n ==* 1) ||* even n)
-                                              collatzStepExp
-                                              initial))
+      collatzInterpExp (while (\n -> not (n ==* 1) ||* even n)
+                              collatzStepExp
+                              initial)
     ```
                                                    
 
