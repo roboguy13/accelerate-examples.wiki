@@ -72,7 +72,7 @@ TODO: Maybe each of these problems should have its own wiki page?
 
    ii. Rewriting the recursion as tail recursion using a CPS transformation (this might introduce lambdas though, which will need to be dealt with).
 
-   iii. Turn it into tail recursion with a stack.
+   iii. Turn it into tail recursion with a stack as an accumulator (further optimizations could turn this into something more efficient in certain special cases, such as when the outermost call is just a numeric operation on the recursive call).
 
 <a name="a"><sup>[a]</sup></a> Here it is slightly less obvious since there is only one base case. Later, we should add an example here that has multiple base cases. A traditional Mandelbrot set calculator implementation would be a potential example of this (though it, conversely, only has one recursive case).
 
