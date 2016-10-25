@@ -56,6 +56,8 @@
                               collatzStepExp
                               initial)
     ```
+
+    Note that a base case interpretation step is necessary even when the original result and argument types match (though you don't need to introduce a new function and you don't need to transform the result given by the base case as you do when the types differ).
                                                    
 
 3. **Mutually recursive functions.** The first step will probably be detecting where mutually recursive functions occur (the information in the SPJ paper "Secrets of the GHC Inliner" could be useful here). After that, we need to decide what to do about them. We could inline one of the functions into the other. That could be tricky if the function being inlined is itself directly recursive as well as mutually recursive. If that is the case, we might be able to perform the "standard" recursive transformation to it before inlining.
