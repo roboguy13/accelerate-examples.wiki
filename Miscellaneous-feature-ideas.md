@@ -1,0 +1,1 @@
+1. Allow "inline Accelerate" inside of the program to be transformed, similar to how inline assembly is used in C. This would allow for greater flexibility when there are still unimplemented features in the transformation and also allow for hand optimization when necessary (which is also when inline assembly is usually used in C).
