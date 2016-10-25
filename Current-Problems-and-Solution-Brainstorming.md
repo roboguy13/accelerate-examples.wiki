@@ -1,3 +1,5 @@
+TODO: Maybe each of these problems should have its own wiki page?
+
 # Recursion Problems
 
 1. **Recursive functions that have more than one argument.** This should be able to be solved with uncurrying, but we need to figure out how to decide when to do this and the precise nature of this transformation.
