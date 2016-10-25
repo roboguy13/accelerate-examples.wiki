@@ -64,6 +64,9 @@
 
 <a name="a"><sup>[a]</sup></a> Here it is slightly less obvious since there is only one base case. Later, we should add an example here that has multiple base cases. A traditional Mandelbrot set calculator implementation would be a potential example of this (though it, conversely, only has one recursive case).
 
+# Lambda Problems
+
+Should we allow lambdas? If so, how should we represent them? I believe CUDA allows function pointers (as well as `struct`s), so maybe that could be part of the solution.
 
 # ADT Problems
 
