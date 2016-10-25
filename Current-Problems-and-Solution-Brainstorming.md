@@ -47,6 +47,17 @@
     collatzGo'' = collatzInterp . fix collatzStep
     ```
 
+    The final result of the Accelerate recursion transformation using this method would probably look something like
+
+    ```
+    collatzGoExp :: Exp (Int, Int) -> Exp Int
+    collatzGoExp initial =
+      collatzInterpExp (collatzStepExp (while (\n -> not (n ==* 1) ||* even n)
+                                              collatzStepExp
+                                              initial))
+    ```
+                                                   
+
 3. **Mutually recursive functions.** The first step will probably be detecting where mutually recursive functions occur (the information in the SPJ paper "Secrets of the GHC Inliner" could be useful here). After that, we need to decide what to do about them. We could inline one of the functions into the other. That could be tricky if the function being inlined is itself directly recursive as well as mutually recursive. If that is the case, we might be able to perform the "standard" recursive transformation to it before inlining.
 
 <a name="a"><sup>[a]</sup></a> Here it is slightly less obvious since there is only one base case. Later, we should add an example here that has multiple base cases. A traditional Mandelbrot set calculator implementation would be a potential example of this (though it, conversely, only has one recursive case).
