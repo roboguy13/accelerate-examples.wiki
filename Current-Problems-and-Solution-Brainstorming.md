@@ -70,4 +70,4 @@ Should we allow lambdas? Many things can be represented as lambdas (such as ADTs
 
 # ADT Problems
 
-Should we allow ADTs? If so, how should we encode them? Can we use something like a Church encoding and, if so, how? If we can, part of the work might need to be done in a Template Haskell-assisted "pass," to create the Church encoded equivalents of the ADTs.
+Should we allow ADTs? If so, how should we encode them? Can we use something like a Church encoding and, if so, how (also, if we *can* use a Church encoding, *should* we use it?)? If we can, part of the work might need to be done in a Template Haskell-assisted "pass," to create the Church encoded equivalents of the ADTs.
