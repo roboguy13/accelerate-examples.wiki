@@ -32,7 +32,7 @@
     collatzGo' = collatzInterp . collatzRec
     ```
 
-    Note that the interpretation function corresponds exactly to the base cases of the original<sup>[\[a\]](#a)</sup>. Also, the recursive computation function corresponds exactly to the recursive cases of the original. This is a general pattern, essentially by definition.
+    Note that the interpretation function corresponds exactly to the base cases of the original<sup>[\[a\]](#a)</sup>. Also, the recursive computation function corresponds exactly to the recursive cases of the original. This is a general pattern, essentially by definition. This pattern seems related to the worker/wrapper pattern.
 
     This will make it easier to convert to a non-recursive definition (which enables the later steps of the recursion->loop transformation):
 
