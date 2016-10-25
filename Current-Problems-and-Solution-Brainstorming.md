@@ -12,7 +12,7 @@
       | otherwise = collatzGo (iters+1, (3*n) + 1)
     ```
 
-    Functions like this can be factored into two new functions: one that *only* performs the recursive computation and one that interprets the final result of the recursive computation. With the Collatz example, this could look something like this:
+    Functions like this can be factored into two new functions: one that *only* performs the recursive parts of the computation and one that interprets the final result of the recursive computation. With the Collatz example, this could look something like this:
 
     ```
     collatzRec :: (Int, Int) -> (Int, Int)
